@@ -1,0 +1,61 @@
+server:
+  port: 8081   #端口号
+  servlet:
+    context-path: /    #项目访问路径
+spring:
+#  jackson:
+#    date-format: yyyy-MM-dd
+  datasource:
+    username: root
+    password: Lucy@0808
+    url: jdbc:mysql://localhost:3306/test?useSSL=false&serverTimezone=CTT&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=utf-8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: 8.141.171.25
+    port: 6379
+    password: Zz2571465953.
+  mail:
+    #    protocol: smtp
+    protocol: smtp
+    # 配置 SMTP 服务器地址
+    host: smtp.qq.com
+    # 发送者邮箱
+    username: 2835744581@qq.com
+    # 配置密码，注意不是真正的密码，而是刚刚申请到的授权码
+    password: hijgwtuguderdgic
+    # 端口号465或587
+    #    port: 465
+    port: 465
+    # 默认的邮件编码为UTF-8
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+#配置日志
+mybatis-plus:
+  mapper-locations: classpath:com/express/springboot/mapper/xml/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #配置日志
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: flag # 全局逻辑删除的实体字段名(since 3.3.0,配置后可以忽略不配置步骤2)
+      logic-delete-value: 1 # 逻辑已删除值(默认为 1)
+      logic-not-delete-value: 0 # 逻辑未删除值(默认为 0)
+
+files:
+  upload:
+    path: C:/Users/huawei/Desktop/express1/files/files/
+
+#支付宝支付相关配置
+alipay:
+  appId: 2021000121697344
+  appPrivateKey: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCAbGgKI1UbPw6fUNqdPkEeQkvVfnShDwA3M1Gh2rwI1bBa0luB9Wxu1RDrMbDTaopKnVAAv+C0zw0LPokiTd+A/pbTGc3rElJmadZnN2QM3FumcTfVpYX8V5RpcxX5+SosgBWd7P0ZOyo0FPApv+Hj9mOwEQt/AYdzSiMLKqaMUSG5O8u3wGP1wXjR2EnuQdiJC2mVB3u9rREkfRq4bo9FbKkx9BxPwK7/v5ZPflIRn4NenpmpPgBDYPw7sG6iWBCWFDWn+YbSBnGufQPkcr7bL8NYC3Wr4wXFY3noABz/uXAhzCeaSZF71oLAoJPa13DxRQGBnwhqU3s0Iq2Q8CH/AgMBAAECggEAEH9coijFzxk7pKW7X8XWka+MlGGJVANcULsL+pHh4/SnkhNB5CEGC/rdEImyoIYoO8uXsnDzyeZrU412Cm0ckDKkZ3wCIveYlEV2YI4SEUDhmTEkLhL0cmVB0IYTRaiHjW3q2P3PycT69/PUolhfCWzmg4C9DFTC9MGKXO3etVmreGBU3yva0xzOcBYXLE7XYLYiXvhzyGOt27Pzq/culbkwDGUQwvnGdAH8c14vUHj4SN5FneZeQmhBSVYiYRtYLAAnVi6DYM7sfMOY5vdbtN1OFIAAmtBH3A+Z/vJm195YJLEmVRqoClETTSOSOLc829biNYuu7LHqe5z0+B5ACQKBgQDY6TxdzBU0FfxREwY23FyAwWzivXPzRzfcqmh3Oxi/JIMZIS+hqLPZ0b3kuf+lN/739XPdZ2QJHEBDnO786EWdqh9ueKrbYOd2cMyU47tg3Iq9NDx9HR27RJELQZcSgh3R144+7hpOOjcS8PJpqAWK4R2XVFBmerCHvDvslYH5fQKBgQCXkPgfwhwuWs9LaqMGvidGlTAs/ClrL2l9mFd+PjbAE4o+EcR5b1ua9MQ581AR/t4YuA6nkzET7NI38sn3iuNeqO2nCLHH5LiHpDhs+pDpZ+osEFhg+3sLyvD1pGv3ar/k3VBGMrUU0zXAkRsSvuSU7wxR/XL8S5+xKgO+qz1CKwKBgH56kW6H/50dbMDBfRAkMfQJ1TnpCmFCl7ody0gqt2VNHvxaM3Hp8uUBvd5O7lgibJOdFfB1xwjg5kAGk/v4XA9xEV7TEZ1VxeF0KHZwy+PQ9T0Z5mN1xM5bTs/ncPWj1Ut0i0b6g3A11cM/p7of9Qtj9GM3EKKQy7p58d8j1mPpAoGARw4LhLf3hjPEYtLHQu36c7iVMUG2GS3NArhcrC52dG20rYye019FTsvZAmHy87zMWkJPfHgg1fp8QwZrcMWH+mSvpVMKJXAwokZ2vYBqV0IEIkw3YqAC+3BUrpQ6mW9OLvkiHQbApdauqGxeiNc9SiUXXYi4U1cQsnnD76tPuKkCgYB/+Tfhsg0d27oxNxSNOXz7qHt/9XUfysNTSz5IzmUjvZ7hLWgqj5/+iQbOb3NpL9xjwd2Z3ECXaPGZZ3skUI5SM4kMgwOrdZYTNttsRfL9/f4hGYfDoND+JB3pAu8PlsX6VyS2i4SaPu7vzPS1fJ93BtcyPORtU9A4gpBh8+Asjw==
+  alipayPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4EB5oVi/5VDDx6w4j+T24PhzN9N0wK0yN7rd1gJ1YrfmX+jvRjG+vBJphVxO4RuNTGmgt++7qc5+K+k7M3n2MDk7gPcUos+ziYnp05wjKXhhZpN/tOGD1NmR9EK0m0ZNGBYnB34eknW+NTDa+dvRB4YKpQaaFrS/FYxVHqG1p1rEKg4hct99Ze3KPXZI4ZMvm5F+REu1boKXbI9u0XUIRmlsMY6CMpRT5heJavq0oSIiacoRttyECPyDgGvp05LDyBbk7mmZKMso8tCUerSgCf0SNX/djW+OoACpwYQM+aIcambLFjoYQLgkLrd7l/Z4p3G/3aznEDzG0KyBZNz1PwIDAQAB
+  notifyUrl: http://ufqpmw.natappfree.cc/alipay/notify
